@@ -11,140 +11,76 @@
 <meta property="og:title" content="RoamWiki — Launching in 2027" />
 <meta property="og:description" content="A community-built travel guide to every city on earth. Launching in 2027." />
 <meta property="og:type" content="website" />
+<meta name="theme-color" content="#061a27" />
+<link rel="preload" href="/rw.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+  @font-face{font-family:RW;src:url(/rw.woff2) format("woff2");font-weight:45 920;font-display:swap}
   :root{
-    --ink:#0a0b12;
-    --ink-2:#0e1019;
-    --fg:#f6f3ee;
-    --fg-muted:#b7b1a8;
-    --fg-subtle:#7d7970;
-    --line:rgba(255,255,255,.10);
-    --o1:#FF6B35;
-    --o2:#F7931E;
-    --o3:#FFD700;
-    --grad:linear-gradient(105deg,var(--o1),var(--o2) 55%,var(--o3));
+    --sea:#061a27;
+    --foam:#f3f7f5;
+    --mist:#a9c0cb;
+    --sun:#ffd257;
+    --roam:linear-gradient(100deg,#ff6b35,#f7931e 55%,#ffd257);
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
+  html{background:var(--sea);color-scheme:dark}
   body{
-    margin:0;
-    background:var(--ink);
-    color:var(--fg);
-    font-family:"Plus Jakarta Sans",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;
+    color:var(--foam);
+    font-family:RW,system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow:hidden;
   }
-  /* ── Atmosphere: night sky + horizon dawn ── */
-  .sky{position:fixed;inset:0;z-index:0;overflow:hidden}
-  .sky::before{ /* deep sky wash */
-    content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(120% 90% at 50% -10%, #171a2b 0%, var(--ink-2) 42%, var(--ink) 72%);
-  }
-  .dawn{ /* warm horizon glow, slow drift */
-    position:absolute;left:50%;bottom:-38vh;width:150vw;height:95vh;
-    transform:translateX(-50%);
-    background:
-      radial-gradient(closest-side, rgba(255,183,77,.42), rgba(247,147,30,.20) 45%, rgba(255,107,53,0) 72%);
-    filter:blur(28px);
-    animation:breathe 13s ease-in-out infinite;
-  }
-  .aurora{ /* faint upper color veil */
-    position:absolute;left:50%;top:-24vh;width:120vw;height:70vh;transform:translateX(-50%);
-    background:
-      radial-gradient(closest-side, rgba(103,90,220,.20), rgba(48,207,208,.10) 55%, transparent 75%);
-    filter:blur(40px);
-    animation:sway 19s ease-in-out infinite;
-  }
-  .grain{ /* subtle vignette to seat the type */
-    position:absolute;inset:0;
-    background:radial-gradient(130% 100% at 50% 42%, transparent 55%, rgba(0,0,0,.55) 100%);
-  }
-  /* ── Roaming orbit motif behind wordmark ── */
-  .orbit{
-    position:absolute;left:50%;top:44%;width:min(78vw,760px);aspect-ratio:1;
-    transform:translate(-50%,-50%) rotate(0deg);
-    border:1px dashed rgba(255,255,255,.09);border-radius:50%;
-    animation:spin 60s linear infinite;
-  }
-  .orbit::after{ /* the roaming dot */
-    content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;
-    border-radius:50%;background:var(--o3);box-shadow:0 0 14px 2px rgba(255,215,0,.6);
-  }
-  .orbit.inner{width:min(56vw,540px);border-color:rgba(255,255,255,.06);animation-duration:42s;animation-direction:reverse}
-  .orbit.inner::after{background:var(--o1);box-shadow:0 0 12px 2px rgba(255,107,53,.55)}
-
-  /* ── Content ── */
+  #globe{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline-offset:-6px}
+  #globe:focus-visible{outline:2px solid var(--sun)}
   main{
-    position:relative;z-index:2;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(20px,3.4vh,34px);
-    padding:40px 24px;text-align:center;
+    position:relative;pointer-events:none;
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:48px clamp(24px,4.6vw,88px);
   }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:7px 15px 7px 12px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(255,255,255,.04);
-    font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--fg-muted);backdrop-filter:blur(6px);
+  #copy{width:fit-content;max-width:min(100%,36vw)}
+  h1{
+    margin:0 0 .3em -.105em;
+    font-size:clamp(64px,7.5vw,136px);line-height:1;font-weight:800;letter-spacing:-.045em;
   }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--o2);
-    box-shadow:0 0 0 0 rgba(247,147,30,.55);animation:pulse 2.4s ease-out infinite}
+  .roam{background:var(--roam);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em 0 .05em;margin-right:-.06em}
+  .tagline{margin:0;font-size:clamp(22px,2vw,34px);line-height:1.28;font-weight:650;letter-spacing:-.018em;max-width:14em;text-wrap:balance}
+  .sub{margin:16px 0 0;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--mist);max-width:36ch;text-wrap:pretty}
+  #launch{margin:40px 0 0;font-size:clamp(24px,2.2vw,38px);line-height:1.2;font-weight:750;letter-spacing:-.02em;color:var(--sun)}
+  .hint{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--mist);visibility:hidden}
+  .live .hint{visibility:visible}
 
-  .wordmark{
-    margin:0;font-weight:800;line-height:.92;letter-spacing:-.035em;
-    font-size:clamp(52px,13.5vw,150px);
-    text-wrap:balance;
+  /* What the globe says at each stop */
+  #say{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .18s}
+  #say.on{opacity:1;transition:opacity .4s .1s}
+  #say::before{
+    content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;
+    background:var(--sun);border:2.5px solid #fff;
   }
-  .wordmark .roam{
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-    -webkit-text-fill-color:transparent;
-  }
-  .wordmark .wiki{color:var(--fg)}
-
-  .tagline{
-    margin:0;max-width:22ch;
-    font-size:clamp(19px,2.5vw,28px);font-weight:600;line-height:1.28;letter-spacing:-.01em;
-    color:var(--fg);text-wrap:balance;
-  }
-  .sub{
-    margin:0;max-width:52ch;
-    font-size:clamp(14.5px,1.6vw,17px);line-height:1.6;color:var(--fg-muted);
+  #say::after{content:"";position:absolute;left:-1px;bottom:7px;width:2px;height:38px;background:#fff}
+  #say-text{
+    position:absolute;left:0;bottom:44px;white-space:nowrap;
+    padding:9px 16px 10px;border-radius:12px;
+    background:#fff;color:#0b2533;
+    font-size:clamp(17px,1.4vw,22px);line-height:1.25;font-weight:700;letter-spacing:-.01em;
   }
 
-  /* multilingual "coming soon" rotator */
-  .rotator{
-    display:inline-flex;align-items:baseline;gap:.5ch;
-    font-size:clamp(14px,1.7vw,17px);font-weight:600;color:var(--fg-subtle);
-    letter-spacing:.01em;
-    line-height:1.6;min-height:1.6em;white-space:nowrap;
+  @media (max-width:899px) and (max-aspect-ratio:12/10), (max-width:639px){
+    main{justify-content:flex-start;padding:clamp(28px,6vh,72px) 24px 0}
+    #copy{max-width:30em}
+    h1{font-size:clamp(56px,18.4vw,132px);margin-bottom:.22em}
+    .tagline{font-size:clamp(20px,5.8vw,36px)}
+    .sub{font-size:clamp(15px,4.1vw,21px);margin-top:10px}
+    #launch{font-size:clamp(22px,6.4vw,40px);margin-top:22px}
+    .hint{margin-top:6px;font-size:clamp(14px,3.6vw,17px)}
   }
-  .rotator .label{color:var(--fg-subtle)}
-  .rotator .word{
-    position:relative;min-width:9ch;text-align:left;color:var(--o2);
-    line-height:1.6;white-space:nowrap;
-    transition:opacity .5s ease, transform .5s ease;
-  }
-  .rotator .word.out{opacity:0;transform:translateY(6px)}
-
-  footer{
-    position:fixed;left:0;right:0;bottom:0;z-index:2;
-    display:flex;justify-content:center;gap:18px;align-items:center;
-    padding:22px 24px;font-size:12.5px;letter-spacing:.08em;color:var(--fg-subtle);
-  }
-  footer .site{color:var(--fg-muted);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  footer .sep{opacity:.4}
-
-  @keyframes breathe{0%,100%{opacity:.85;transform:translateX(-50%) translateY(0) scale(1)}
-    50%{opacity:1;transform:translateX(-50%) translateY(-3vh) scale(1.05)}}
-  @keyframes sway{0%,100%{opacity:.7;transform:translateX(-52%)}50%{opacity:1;transform:translateX(-48%)}}
-  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,147,30,.5)}70%{box-shadow:0 0 0 8px rgba(247,147,30,0)}100%{box-shadow:0 0 0 0 rgba(247,147,30,0)}}
-
-  @media (prefers-reduced-motion: reduce){
-    .dawn,.aurora,.orbit,.eyebrow .dot{animation:none}
-    .rotator .word{transition:none}
+  @media (max-height:520px) and (min-width:640px){
+    main{padding-top:20px;padding-bottom:20px}
+    h1{font-size:60px}
+    .tagline{font-size:19px}
+    .sub{font-size:14px;margin-top:8px}
+    #launch{font-size:22px;margin-top:16px}
+    .hint{font-size:13px;margin-top:6px}
   }
 </style>
 <link rel="canonical" href="https://roamwiki.com/" />
@@ -173,66 +109,20 @@
 </script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="dawn"></div>
-    <div class="aurora"></div>
-    <div class="orbit"></div>
-    <div class="orbit inner"></div>
-    <div class="grain"></div>
-  </div>
+  <canvas id="globe" tabindex="0" role="img" aria-label="A globe drawn in particles. Use the arrow keys to turn it and Enter to travel to the next place."></canvas>
+  <div id="say" aria-hidden="true"><span id="say-text"></span></div>
 
   <main>
-    <span class="eyebrow"><span class="dot"></span>Launching in 2027</span>
-
-    <h1 class="wordmark"><span class="roam">Roam</span><span class="wiki">Wiki</span></h1>
-
-    <p class="tagline">The travel wiki for everyone, everywhere.</p>
-    <p class="sub">A community-built guide to every city on earth — practical, local, and free. We're putting the finishing touches on it.</p>
-
-    <p class="rotator" aria-label="Coming soon in many languages">
-      <span class="label">Coming soon —</span>
-      <span class="word" id="rot">2027년 오픈 예정</span>
-    </p>
-
+    <div id="copy">
+      <h1><span class="roam">Roam</span>Wiki</h1>
+      <p class="tagline">The travel wiki for everyone, everywhere.</p>
+      <p class="sub">A community-built guide to every city on earth. Practical, local, and free.</p>
+      <p id="launch">Launching in 2027</p>
+      <p class="hint">Turn the globe, or tap a place to go there.</p>
+    </div>
   </main>
 
-  <footer>
-    <span class="site">roamwiki.com</span>
-    <span class="sep">·</span>
-    <span>The world's travel wiki</span>
-  </footer>
-
-  <script>
-    (function(){
-      var words = [
-        "2027년 오픈 예정",        // Korean
-        "opening in 2027",     // English
-        "2027年公開予定",         // Japanese
-        "预计2027年上线",         // Chinese
-        "lanzamiento en 2027",      // Spanish
-        "lancement en 2027",         // French
-        "lancio nel 2027",       // Italian
-        "Start im Jahr 2027",       // German
-        "lançamento em 2027",        // Portuguese
-        "الإطلاق في 2027",           // Arabic
-        "запуск в 2027 году",           // Russian
-        "2027 में लॉन्च"     // Hindi
-      ];
-      var el = document.getElementById("rot");
-      if(!el) return;
-      var i = 0;
-      setInterval(function(){
-        el.classList.add("out");
-        setTimeout(function(){
-          i = (i + 1) % words.length;
-          el.textContent = words[i];
-          // RTL-aware alignment for Arabic
-          el.style.direction = (words[i] === "الإطلاق في 2027") ? "rtl" : "ltr";
-          el.classList.remove("out");
-        }, 500);
-      }, 2400);
-    })();
-  </script>
+  <script src="/globe.js" defer></script>
   <!-- visitor beacon (Cloudflare Worker + D1) -->
   <script>
   (function () {
