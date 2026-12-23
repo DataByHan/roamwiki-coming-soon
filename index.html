@@ -40,12 +40,13 @@
   }
   #copy{width:fit-content;max-width:min(100%,36vw)}
   h1{
-    margin:0 0 .3em -.105em;
-    font-size:clamp(64px,7.5vw,136px);line-height:1;font-weight:800;letter-spacing:-.045em;
+    position:absolute;left:clamp(24px,4.6vw,88px);top:clamp(20px,3.4vw,52px);z-index:1;pointer-events:none;
+    margin:0;font-size:clamp(34px,3.3vw,60px);line-height:1;font-weight:800;letter-spacing:-.045em;white-space:nowrap;
   }
+  .mark{display:inline-block;width:.74em;height:.74em;margin-right:.17em;vertical-align:-.02em}
   .roam{background:var(--roam);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em 0 .05em;margin-right:-.06em}
-  .tagline{margin:0;font-size:clamp(22px,2vw,34px);line-height:1.28;font-weight:650;letter-spacing:-.018em;max-width:14em;text-wrap:balance}
-  .sub{margin:16px 0 0;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--mist);max-width:36ch;text-wrap:pretty}
+  .tagline{margin:0;font-size:clamp(36px,4.1vw,76px);line-height:1.06;font-weight:750;letter-spacing:-.035em;max-width:9.5em;text-wrap:balance}
+  .sub{margin:22px 0 0;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--mist);max-width:36ch;text-wrap:pretty}
   #launch{margin:40px 0 0;font-size:clamp(24px,2.2vw,38px);line-height:1.2;font-weight:750;letter-spacing:-.02em;color:var(--sun)}
   .hint{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--mist);visibility:hidden}
   .live .hint{visibility:visible}
@@ -64,20 +65,23 @@
     background:#fff;color:#0b2533;
     font-size:clamp(17px,1.4vw,22px);line-height:1.25;font-weight:700;letter-spacing:-.01em;
   }
+  /* A place the visitor picked: country name first, the launch line under it */
+  #say-text.place{font-size:clamp(14px,1.05vw,17px);font-weight:600;color:#3d5a68}
+  #say-text b{display:block;font-size:clamp(18px,1.5vw,25px);font-weight:750;color:#0b2533}
 
   @media (max-width:899px) and (max-aspect-ratio:12/10), (max-width:639px){
-    main{justify-content:flex-start;padding:clamp(28px,6vh,72px) 24px 0}
+    h1{left:24px}
+    main{justify-content:flex-start;padding:calc(clamp(20px,3.4vw,52px) + 68px) 24px 0}
     #copy{max-width:30em}
-    h1{font-size:clamp(56px,18.4vw,132px);margin-bottom:.22em}
-    .tagline{font-size:clamp(20px,5.8vw,36px)}
-    .sub{font-size:clamp(15px,4.1vw,21px);margin-top:10px}
+    .tagline{font-size:clamp(30px,9.4vw,64px)}
+    .sub{font-size:clamp(15px,4.1vw,21px);margin-top:12px}
     #launch{font-size:clamp(22px,6.4vw,40px);margin-top:22px}
     .hint{margin-top:6px;font-size:clamp(14px,3.6vw,17px)}
   }
   @media (max-height:520px) and (min-width:640px){
-    main{padding-top:20px;padding-bottom:20px}
-    h1{font-size:60px}
-    .tagline{font-size:19px}
+    main{padding-top:56px;padding-bottom:16px}
+    h1{top:16px;font-size:30px}
+    .tagline{font-size:28px}
     .sub{font-size:14px;margin-top:8px}
     #launch{font-size:22px;margin-top:16px}
     .hint{font-size:13px;margin-top:6px}
@@ -112,9 +116,10 @@
   <canvas id="globe" tabindex="0" role="img" aria-label="A globe drawn in particles. Use the arrow keys to turn it and Enter to travel to the next place."></canvas>
   <div id="say" aria-hidden="true"><span id="say-text"></span></div>
 
+  <h1><svg class="mark" viewBox="156 156 688 688" aria-hidden="true" focusable="false"><g fill="#f97316"><circle cx="445" cy="555" r="289"/><circle cx="753" cy="247" r="91"/></g></svg><span class="roam">Roam</span>Wiki</h1>
+
   <main>
     <div id="copy">
-      <h1><span class="roam">Roam</span>Wiki</h1>
       <p class="tagline">The travel wiki for everyone, everywhere.</p>
       <p class="sub">A community-built guide to every city on earth. Practical, local, and free.</p>
       <p id="launch">Launching in 2027</p>
