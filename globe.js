@@ -291,6 +291,12 @@
     canvas.setPointerCapture(e.pointerId);
     ptr.v = v; ptr.to = 1; spin.lon = spin.tilt = 0; idle = 5;
   });
+  // One finger that lands on the globe turns it. Without this the browser takes vertical drags
+  // for scrolling and pull-to-refresh. Touches outside the globe still scroll the page.
+  canvas.addEventListener("touchstart", function (e) {
+    var t = e.touches[0];
+    if (e.touches.length === 1 && e.cancelable && pick(t.clientX, t.clientY)) e.preventDefault();
+  }, { passive: false });
   canvas.addEventListener("pointermove", function (e) {
     var v = pick(e.clientX, e.clientY);
     canvas.style.cursor = drag ? "grabbing" : v ? "grab" : "";
