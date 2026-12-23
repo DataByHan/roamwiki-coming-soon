@@ -15,18 +15,18 @@
 
   // The route. lang is matched against the visitor's browser language.
   var STOPS = [
-    { lang: "ko", t: "2027년 오픈 예정", at: [37.57, 126.98] },
-    { lang: "en", t: "Launching in 2027", at: [51.51, -0.13] },
-    { lang: "ja", t: "2027年公開予定", at: [35.68, 139.69] },
-    { lang: "zh", t: "预计2027年上线", at: [31.23, 121.47] },
-    { lang: "hi", t: "2027 में लॉन्च", at: [28.61, 77.21] },
-    { lang: "ar", t: "الإطلاق في 2027", at: [30.04, 31.24], rtl: true },
-    { lang: "it", t: "Lancio nel 2027", at: [41.9, 12.5] },
-    { lang: "de", t: "Start im Jahr 2027", at: [52.52, 13.4] },
-    { lang: "ru", t: "Запуск в 2027 году", at: [55.75, 37.62] },
-    { lang: "fr", t: "Lancement en 2027", at: [48.86, 2.35] },
-    { lang: "pt", t: "Lançamento em 2027", at: [-23.55, -46.63] },
-    { lang: "es", t: "Lanzamiento en 2027", at: [19.43, -99.13] }
+    { lang: "ko", code: "KR", t: "2027년 오픈 예정", at: [37.57, 126.98] },
+    { lang: "en", code: "GB", t: "Launching in 2027", at: [51.51, -0.13] },
+    { lang: "ja", code: "JP", t: "2027年公開予定", at: [35.68, 139.69] },
+    { lang: "zh", code: "CN", t: "预计2027年上线", at: [31.23, 121.47] },
+    { lang: "hi", code: "IN", t: "2027 में लॉन्च", at: [28.61, 77.21] },
+    { lang: "ar", code: "EG", t: "الإطلاق في 2027", at: [30.04, 31.24], rtl: true },
+    { lang: "it", code: "IT", t: "Lancio nel 2027", at: [41.9, 12.5] },
+    { lang: "de", code: "DE", t: "Start im Jahr 2027", at: [52.52, 13.4] },
+    { lang: "ru", code: "RU", t: "Запуск в 2027 году", at: [55.75, 37.62] },
+    { lang: "fr", code: "FR", t: "Lancement en 2027", at: [48.86, 2.35] },
+    { lang: "pt", code: "BR", t: "Lançamento em 2027", at: [-23.55, -46.63] },
+    { lang: "es", code: "MX", t: "Lanzamiento en 2027", at: [19.43, -99.13] }
   ];
 
   var RAD = Math.PI / 180;
@@ -60,12 +60,12 @@
     var c = DATA.c.charCodeAt(i), r = c < 92 ? c - 40 : c < 256 ? c - 42 : c - 256;
     return DATA.cc.substr(r * 2, 2);
   }
+  function nameLang() { return STOPS[home].lang === mine ? navigator.language : "en"; }
   function nameOf(code) {
     try {
-      var tag = STOPS[home].lang === mine ? navigator.language : "en";
       // The long forms of these four carry a political or older name.
       var style = /HK|MO|PS|MM/.test(code) ? "short" : "long";
-      return new Intl.DisplayNames([tag], { type: "region", style: style, fallback: "none" }).of(code) || "";
+      return new Intl.DisplayNames([nameLang()], { type: "region", style: style, fallback: "none" }).of(code) || "";
     } catch (e) { return ""; }
   }
 
@@ -261,9 +261,11 @@
   }
   function ripple(v) { ripples.unshift({ v: v, t: 0 }); ripples.length = Math.min(ripples.length, 4); }
   function speak(stop) {
-    sayText.textContent = stop.t; sayText.className = stop.name ? "place" : "";
-    if (stop.name) {
-      var b = document.createElement("b"); b.textContent = stop.name;
+    // The name is in the visitor's language; at the stops of the route the line under it is in the local one.
+    var name = nameOf(stop.code);
+    sayText.textContent = stop.t; sayText.className = name ? "place" : "";
+    if (name) {
+      var b = document.createElement("b"); b.textContent = name; b.lang = nameLang();
       sayText.insertBefore(b, sayText.firstChild);
     }
     sayText.lang = stop.lang || "en";
@@ -361,7 +363,7 @@
     if (best < Math.cos(.12)) { ripple(v); return; }
     ptr.to = 0;
     var mineStop = STOPS[home].lang === mine ? STOPS[home] : STOPS[1];
-    travel({ t: mineStop.t, lang: mineStop.lang, rtl: mineStop.rtl, name: nameOf(code), at: [Math.asin(land[1]) / RAD, Math.atan2(land[0], land[2]) / RAD] });
+    travel({ t: mineStop.t, lang: mineStop.lang, rtl: mineStop.rtl, code: code, at: [Math.asin(land[1]) / RAD, Math.atan2(land[0], land[2]) / RAD] });
   }
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
